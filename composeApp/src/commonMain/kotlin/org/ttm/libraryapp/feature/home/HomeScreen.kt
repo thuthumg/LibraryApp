@@ -37,6 +37,7 @@ import libraryapp.composeapp.generated.resources.Res
 import libraryapp.composeapp.generated.resources.profile_sample
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.ttm.libraryapp.common.ui.carousel_screen.ReadBooksCarouselScreen
 import org.ttm.libraryapp.core.BACKGROUND_DARK
 import org.ttm.libraryapp.core.MARGIN_MEDIUM
 import org.ttm.libraryapp.core.MARGIN_MEDIUM_2
@@ -75,8 +76,10 @@ fun HomeScreen() {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(200.dp)
-                )
+                        .height(300.dp)
+                ){
+                    ReadBooksCarouselScreen()
+                }
             }
 
             // ─── Tabs: STICKY HEADER (pinned) ─────────────

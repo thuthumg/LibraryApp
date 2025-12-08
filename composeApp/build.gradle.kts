@@ -1,4 +1,3 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -55,6 +54,9 @@ kotlin {
             implementation(libs.bundles.coil)
             implementation(libs.kotlinx.datetime)
             implementation(libs.ui.backhandler)
+
+            implementation(libs.androidx.foundation)
+
         }
         iosMain.dependencies{
             implementation(libs.ktor.client.darwin)
