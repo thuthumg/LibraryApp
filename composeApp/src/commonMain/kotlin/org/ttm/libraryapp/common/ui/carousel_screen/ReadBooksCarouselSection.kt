@@ -24,7 +24,7 @@ import kotlin.math.absoluteValue
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun ReadBooksCarouselScreen() {
+fun ReadBooksCarouselSection() {
     val pageCount = 5
     val pagerState = rememberPagerState(pageCount = { pageCount })
     val pageWidth = 200.dp
@@ -77,7 +77,7 @@ fun ReadBooksCarouselScreen() {
                         }
                         .zIndex(zIndexValue)
                 ) {
-                    CarouselCard(page)
+                    CarouselCard()
                 }
             }
 
@@ -94,5 +94,5 @@ fun ReadBooksCarouselScreen() {
 @Preview
 @Composable
 fun ReadBooksCarouselScreenPreview() {
-    ReadBooksCarouselScreen()
+    ReadBooksCarouselSection()
 }

@@ -1,5 +1,6 @@
 package org.ttm.libraryapp.feature.home.ebooks
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -25,37 +27,56 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.ttm.libraryapp.common.ui.book_item_card.BookItemCard
 import org.ttm.libraryapp.core.BACKGROUND_DARK
+import org.ttm.libraryapp.core.MARGIN_LARGE
 import org.ttm.libraryapp.core.MARGIN_MEDIUM
 import org.ttm.libraryapp.core.MARGIN_MEDIUM_2
 import org.ttm.libraryapp.core.MARGIN_MEDIUM_3
+import org.ttm.libraryapp.core.MARGIN_XLARGE
+import org.ttm.libraryapp.core.MARGIN_XXLARGE
+import org.ttm.libraryapp.core.TEXT_REGULAR_2X
 import org.ttm.libraryapp.core.TEXT_REGULAR_3X
+//
+//@Composable
+//fun EbooksScreen( onTapCategory :() -> Unit,
+//                  onTapBookItem :() -> Unit) {
+//    Surface(
+//        modifier = Modifier.fillMaxSize(),
+//        color = BACKGROUND_DARK
+//    ) {
+//        BookCategoryListSection(
+//            onTapCategory = {onTapCategory()},
+//            onTapBookItem = {
+//                onTapBookItem()
+//            }
+//        )
+//    }
+//}
+//
+//@Composable
+//private fun BookCategoryListSection(
+//    onTapCategory :() -> Unit,
+//    onTapBookItem :() -> Unit
+//) {
+//    LazyColumn {
+//        items(10) {
+//            BookCategorySection(
+//                onTapCategory = {onTapCategory()},
+//                onTapBookItem = {onTapBookItem()},
+//                modifier = Modifier
+//            )
+//
+//        }
+//    }
+//}
 
 @Composable
-fun EbooksScreen(modifier: Modifier = Modifier) {
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = BACKGROUND_DARK
-    ) {
-        BookCategoryListSection()
-    }
-}
-
-@Composable
-private fun BookCategoryListSection() {
-    LazyColumn(
-        verticalArrangement = Arrangement.spacedBy(MARGIN_MEDIUM_3)
-    ) {
-        items(10) {
-            BookCategorySection()
-
-        }
-    }
-}
-
-@Composable
-fun BookCategorySection() {
+fun BookCategorySection(
+    onTapCategory :() -> Unit,
+    onTapBookItem :() -> Unit,
+    modifier: Modifier
+) {
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(MARGIN_MEDIUM)
     ) {
 
@@ -65,16 +86,18 @@ fun BookCategorySection() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Young Adult Paperback",
+                text = "Computers / Programming / Web Development",
                 color = Color.White,
                 modifier = Modifier.weight(1f),
-                fontSize = TEXT_REGULAR_3X,
+                fontSize = TEXT_REGULAR_2X,
                 fontWeight = FontWeight.Bold
             )
             Icon(
                 Icons.AutoMirrored.Default.KeyboardArrowRight,
                 contentDescription = null,
-                modifier = Modifier.size(35.dp),
+                modifier = Modifier.size(35.dp).clickable{
+                    onTapCategory()
+                },
                 tint = Color.White
             )
 
@@ -86,17 +109,20 @@ fun BookCategorySection() {
         ) {
             items(10) {
                 BookItemCard(
-                  modifier  = Modifier.width(150.dp)
+                  modifier  = Modifier.width(170.dp),
+                    onTapBookItem = {
+                        onTapBookItem()
+                    }
                 )
             }
         }
     }
 }
-
-
-
-@Preview
-@Composable
-fun EbooksScreenPreview(modifier: Modifier = Modifier) {
-    EbooksScreen()
-}
+//
+//
+//
+//@Preview
+//@Composable
+//fun EbooksScreenPreview() {
+//    EbooksScreen(onTapCategory = {}, onTapBookItem = {})
+//}

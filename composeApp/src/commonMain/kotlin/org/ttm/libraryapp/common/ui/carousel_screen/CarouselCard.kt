@@ -1,41 +1,54 @@
 package org.ttm.libraryapp.common.ui.carousel_screen
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import org.ttm.libraryapp.common.ui.book_item_card.BookItemCard
+import libraryapp.composeapp.generated.resources.Res
+import libraryapp.composeapp.generated.resources.ic_more
+import libraryapp.composeapp.generated.resources.sample_book_1
+import org.jetbrains.compose.resources.painterResource
 import org.ttm.libraryapp.core.MARGIN_MEDIUM
 
 
 @Composable
-fun CarouselCard(page: Int) {
-//    Box(
-//        modifier = Modifier
-//            .width(160.dp)
-//            .height(230.dp)
-//            .shadow(12.dp, RoundedCornerShape(MARGIN_MEDIUM))
-//            .clip(RoundedCornerShape(MARGIN_MEDIUM))
-//            .background(Color.White)
-//            .padding(MARGIN_MEDIUM_2)
-//    ) {
-//        Text(
-//            "Card $page",
-//            fontSize = 22.sp,
-//            color = Color.DarkGray,
-//            modifier = Modifier.align(Alignment.Center)
-//        )
-//
-//    }
+fun CarouselCard() {
 
-    BookItemCard( modifier = Modifier
-        .width(160.dp)
-        .height(230.dp)
+    Box(modifier = Modifier
+        .width(170.dp)
+        .height(250.dp)
         .shadow(12.dp, RoundedCornerShape(MARGIN_MEDIUM))
-        .clip(RoundedCornerShape(MARGIN_MEDIUM)))
+        .clip(RoundedCornerShape(MARGIN_MEDIUM))) {
+        Image(
+            painterResource(Res.drawable.sample_book_1),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(MARGIN_MEDIUM))
+        )
+        Icon(
+            painterResource(Res.drawable.ic_more),
+            contentDescription = null,
+            modifier = Modifier.size(35.dp).align(
+                Alignment.TopEnd
+            ).padding(end = MARGIN_MEDIUM),
+            tint = Color.White
+
+        )
+    }
 }
 

@@ -1,8 +1,6 @@
 package org.ttm.libraryapp.feature.main
 
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -17,25 +15,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.text.font.FontWeight
 import libraryapp.composeapp.generated.resources.Res
 import libraryapp.composeapp.generated.resources.ic_home
 import libraryapp.composeapp.generated.resources.ic_library
+import libraryapp.composeapp.generated.resources.ic_shelf
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.ttm.libraryapp.core.BACKGROUND_DARK
 import org.ttm.libraryapp.core.BOTTOM_NAVIGATION_ICON_SIZE
-import org.ttm.libraryapp.core.OUTLINE_TXT_FIELD_TXT_COLOR
 import org.ttm.libraryapp.core.PRIMARY
-import org.ttm.libraryapp.core.SCREEN_BG_COLOR
 import org.ttm.libraryapp.core.SURFACE_DARK
 import org.ttm.libraryapp.core.TEXT_SMALL
 import org.ttm.libraryapp.core.TEXT_TERTIARY
-import org.ttm.libraryapp.core.TITLE_BLACK_COLOR
 import org.ttm.libraryapp.feature.home.HomeScreen
 import org.ttm.libraryapp.feature.library.LibraryScreen
 
 @Composable
-fun LibraryAppBottomNavScreen(onSelectedChange: (String) -> Unit) {
+fun LibraryAppBottomNavScreen(onTapCategory: () -> Unit,onTapBookItem: () -> Unit,
+                              onTapCreateNew: ()-> Unit,onTapAddToShelves: () -> Unit) {
 
     var selectedNavItem by remember { mutableStateOf("Home") }
 
@@ -43,9 +41,6 @@ fun LibraryAppBottomNavScreen(onSelectedChange: (String) -> Unit) {
         BottomNavigationItemData(name = "Home", icon = painterResource(Res.drawable.ic_home)),
         BottomNavigationItemData(name = "Library", icon = painterResource(Res.drawable.ic_library)),
      )
-
-
-
 
     Scaffold(containerColor = BACKGROUND_DARK,
         bottomBar = {
@@ -72,11 +67,11 @@ fun LibraryAppBottomNavScreen(onSelectedChange: (String) -> Unit) {
                         label = {
                             Text(
                                 text = it.name,
-                                fontSize = TEXT_SMALL
+                                fontSize = TEXT_SMALL,
+                                fontWeight = FontWeight.Bold
                             )
                         },
                         onClick = {
-                           // onSelectedChange(it.name)
                             selectedNavItem = it.name
                         }
                     )
@@ -85,10 +80,24 @@ fun LibraryAppBottomNavScreen(onSelectedChange: (String) -> Unit) {
         }) {
             when(selectedNavItem){
                 "Home" -> {
-                    HomeScreen()
+                    HomeScreen(
+                        onTapCategory = {
+                            onTapCategory()
+                        },
+                        onTapBookItem = {
+                            onTapBookItem()
+                        }
+                    )
                 }
                 "Library" -> {
-                    LibraryScreen()
+                    LibraryScreen(
+                        onTapCreateNew = {
+                            onTapCreateNew()
+                        },
+                        onTapAddToShelves = {
+                            onTapAddToShelves()
+                        }
+                    )
                 }
             }
 
@@ -103,6 +112,6 @@ data class BottomNavigationItemData(
 
 @Preview
 @Composable
-fun LibraryAppBottomNavScreenPreview(modifier: Modifier = Modifier) {
-    LibraryAppBottomNavScreen(onSelectedChange = {})
+fun LibraryAppBottomNavScreenPreview() {
+    LibraryAppBottomNavScreen(onTapCategory = {}, onTapBookItem = {}, onTapCreateNew = {}, onTapAddToShelves = {})
 }
