@@ -17,23 +17,25 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import libraryapp.composeapp.generated.resources.Res
 import libraryapp.composeapp.generated.resources.ic_more
 import libraryapp.composeapp.generated.resources.sample_book_1
 import org.jetbrains.compose.resources.painterResource
 import org.ttm.libraryapp.core.MARGIN_MEDIUM
+import org.ttm.libraryapp.feature.home.data.vos.BookVO
 
 
 @Composable
-fun CarouselCard() {
+fun CarouselCard(vO: BookVO) {
 
     Box(modifier = Modifier
         .width(170.dp)
         .height(250.dp)
         .shadow(12.dp, RoundedCornerShape(MARGIN_MEDIUM))
         .clip(RoundedCornerShape(MARGIN_MEDIUM))) {
-        Image(
-            painterResource(Res.drawable.sample_book_1),
+        AsyncImage(
+            model = vO.bookImage,
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier

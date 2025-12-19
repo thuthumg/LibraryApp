@@ -16,10 +16,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.viewmodel.compose.viewModel
 import libraryapp.composeapp.generated.resources.Res
 import libraryapp.composeapp.generated.resources.ic_home
 import libraryapp.composeapp.generated.resources.ic_library
-import libraryapp.composeapp.generated.resources.ic_shelf
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.ttm.libraryapp.core.BACKGROUND_DARK
@@ -28,14 +28,23 @@ import org.ttm.libraryapp.core.PRIMARY
 import org.ttm.libraryapp.core.SURFACE_DARK
 import org.ttm.libraryapp.core.TEXT_SMALL
 import org.ttm.libraryapp.core.TEXT_TERTIARY
-import org.ttm.libraryapp.feature.home.HomeScreen
+import org.ttm.libraryapp.feature.home.data.vos.BookVO
+import org.ttm.libraryapp.feature.home.ui.HomeRoute
+import org.ttm.libraryapp.feature.home.ui.HomeScreen
+import org.ttm.libraryapp.feature.home.viewmodel.HomeViewModel
 import org.ttm.libraryapp.feature.library.LibraryScreen
 
 @Composable
-fun LibraryAppBottomNavScreen(onTapCategory: () -> Unit,onTapBookItem: () -> Unit,
-                              onTapCreateNew: ()-> Unit,onTapAddToShelves: () -> Unit) {
+fun LibraryAppBottomNavScreen(
+    selectedNavItem: String,
+    onSelectedChange: (String) -> Unit,
+    onTapCategory: (String) -> Unit,
+    onTapBookItem: (BookVO) -> Unit,
+    onTapCreateNew: ()-> Unit,
+    onTapAddToShelves: () -> Unit,
+    onTapDetail: (Int) -> Unit) {
 
-    var selectedNavItem by remember { mutableStateOf("Home") }
+   // var selectedNavItem by remember { mutableStateOf("Home") }
 
     val bottomNavigationItems = listOf(
         BottomNavigationItemData(name = "Home", icon = painterResource(Res.drawable.ic_home)),
@@ -72,7 +81,7 @@ fun LibraryAppBottomNavScreen(onTapCategory: () -> Unit,onTapBookItem: () -> Uni
                             )
                         },
                         onClick = {
-                            selectedNavItem = it.name
+                            onSelectedChange(it.name)
                         }
                     )
                 }
@@ -80,12 +89,15 @@ fun LibraryAppBottomNavScreen(onTapCategory: () -> Unit,onTapBookItem: () -> Uni
         }) {
             when(selectedNavItem){
                 "Home" -> {
-                    HomeScreen(
+
+                    val homeViewModel = viewModel { HomeViewModel() }
+                    HomeRoute(
+                        homeViewModel = homeViewModel,
                         onTapCategory = {
-                            onTapCategory()
+                            onTapCategory(it)
                         },
                         onTapBookItem = {
-                            onTapBookItem()
+                            onTapBookItem(it)
                         }
                     )
                 }
@@ -96,6 +108,9 @@ fun LibraryAppBottomNavScreen(onTapCategory: () -> Unit,onTapBookItem: () -> Uni
                         },
                         onTapAddToShelves = {
                             onTapAddToShelves()
+                        },
+                        onTapDetail = {
+                            onTapDetail(it)
                         }
                     )
                 }
@@ -109,9 +124,9 @@ data class BottomNavigationItemData(
     val icon: Painter,
 )
 
-
-@Preview
-@Composable
-fun LibraryAppBottomNavScreenPreview() {
-    LibraryAppBottomNavScreen(onTapCategory = {}, onTapBookItem = {}, onTapCreateNew = {}, onTapAddToShelves = {})
-}
+//
+//@Preview
+//@Composable
+//fun LibraryAppBottomNavScreenPreview() {
+//    LibraryAppBottomNavScreen(onTapCategory = {}, onTapBookItem = {}, onTapCreateNew = {}, onTapAddToShelves = {})
+//}

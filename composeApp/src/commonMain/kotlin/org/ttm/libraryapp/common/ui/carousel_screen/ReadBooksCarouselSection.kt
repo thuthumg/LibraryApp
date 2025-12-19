@@ -18,14 +18,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import androidx.compose.ui.zIndex
-import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.ttm.libraryapp.core.MARGIN_MEDIUM_2
+import org.ttm.libraryapp.feature.home.data.vos.BookVO
 import kotlin.math.absoluteValue
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun ReadBooksCarouselSection() {
-    val pageCount = 5
+fun ReadBooksCarouselSection(readBookList: List<BookVO>) {
+    val pageCount = readBookList.size
     val pagerState = rememberPagerState(pageCount = { pageCount })
     val pageWidth = 200.dp
 
@@ -77,7 +77,7 @@ fun ReadBooksCarouselSection() {
                         }
                         .zIndex(zIndexValue)
                 ) {
-                    CarouselCard()
+                    CarouselCard(readBookList[page])
                 }
             }
 
@@ -91,8 +91,8 @@ fun ReadBooksCarouselSection() {
     }
 }
 
-@Preview
-@Composable
-fun ReadBooksCarouselScreenPreview() {
-    ReadBooksCarouselSection()
-}
+//@Preview
+//@Composable
+//fun ReadBooksCarouselScreenPreview() {
+//    ReadBooksCarouselSection(state.readBookList)
+//}

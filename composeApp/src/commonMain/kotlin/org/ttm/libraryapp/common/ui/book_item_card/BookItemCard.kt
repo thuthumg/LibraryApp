@@ -16,21 +16,26 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import coil3.compose.SubcomposeAsyncImage
 import libraryapp.composeapp.generated.resources.Res
 import libraryapp.composeapp.generated.resources.sample_book_3
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.ttm.libraryapp.common.ui.ShimmerBox
 import org.ttm.libraryapp.core.MARGIN_MEDIUM
 import org.ttm.libraryapp.core.MARGIN_MEDIUM_2
 import org.ttm.libraryapp.core.TEXT_ON_PRIMARY
 import org.ttm.libraryapp.core.TEXT_REGULAR
 import org.ttm.libraryapp.core.TEXT_SMALL
 import org.ttm.libraryapp.core.TEXT_TERTIARY
+import org.ttm.libraryapp.feature.home.data.vos.BookVO
 
 @Composable
 fun BookItemCard(
     modifier: Modifier,
-    onTapBookItem: () -> Unit
+    onTapBookItem: () -> Unit,
+    bookVOItem: BookVO
 ) {
     Column(
         modifier = modifier,
@@ -41,13 +46,16 @@ fun BookItemCard(
             .clickable{
                 onTapBookItem()
             }) {
-            Image(
-                painterResource(Res.drawable.sample_book_3),
+            SubcomposeAsyncImage(
+                model = bookVOItem.bookImage,// painterResource(Res.drawable.sample_book_3),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(RoundedCornerShape(MARGIN_MEDIUM))
+                    .clip(RoundedCornerShape(MARGIN_MEDIUM)),
+                loading = {
+                    ShimmerBox(Modifier.fillMaxSize())
+                },
             )
 //            Icon(
 //                painterResource(Res.drawable.ic_more),
@@ -63,14 +71,14 @@ fun BookItemCard(
 
         //Book Title + Author
         Text(
-            "Kotlin Development Essentials",
+            bookVOItem.title,
             color = TEXT_ON_PRIMARY,
             fontSize = TEXT_REGULAR,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
         Text(
-            "Adam Jones",
+            bookVOItem.author,
             color = TEXT_TERTIARY,
             fontSize = TEXT_SMALL,
             maxLines = 1,
@@ -79,8 +87,11 @@ fun BookItemCard(
     }
 }
 
-@Preview
-@Composable
-fun BookItemCardPreview(modifier: Modifier = Modifier) {
-    BookItemCard(modifier = Modifier, onTapBookItem = {})
-}
+//@Preview
+//@Composable
+//fun BookItemCardPreview(modifier: Modifier = Modifier) {
+//    BookItemCard(
+//        modifier = Modifier, onTapBookItem = {},
+//        bookVOItem = BookVO(),
+//    )
+//}

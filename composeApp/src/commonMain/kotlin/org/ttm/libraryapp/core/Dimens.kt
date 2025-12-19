@@ -45,4 +45,4 @@ val ACTION_BAR_HEIGHT = 88.dp
 val LOGO_WIDTH = 180.dp
 val LOGO_HEIGHT = 185.dp
 
-val BANNER_HEIGHT = 300.dp
+val BANNER_HEIGHT = 250.dp

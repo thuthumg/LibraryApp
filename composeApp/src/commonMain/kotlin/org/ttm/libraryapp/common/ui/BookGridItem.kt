@@ -1,9 +1,9 @@
 package org.ttm.libraryapp.common.ui
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,14 +20,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.jetbrains.compose.resources.painterResource
+import coil3.compose.SubcomposeAsyncImage
 import org.ttm.libraryapp.core.TEXT_TERTIARY
-import org.ttm.libraryapp.feature.home.ebooks.Book
-import org.ttm.libraryapp.feature.library.shelves.BookActionsBottomSheet
+import org.ttm.libraryapp.feature.home.data.vos.BookVO
+import org.ttm.libraryapp.feature.library.shelves.ui.dialog_alert_bottom_sheet.BookActionsBottomSheet
 
 @Composable
 fun BookGridItem(
-    book: Book,
+    book: BookVO,
     large: Boolean,
     modifier: Modifier = Modifier,
     showCheckMarkIcon: Boolean,
@@ -56,8 +56,8 @@ fun BookGridItem(
         // .padding(12.dp)
     ) {
         // Placeholder for cover image
-        Image(
-            painterResource(book.image),
+        SubcomposeAsyncImage(
+            model = book.bookImage,
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -73,7 +73,10 @@ fun BookGridItem(
 
 
                     }
-                )
+                ),
+            loading = {
+                ShimmerBox(modifier = Modifier.fillMaxSize())
+            }
             // .background(Color.DarkGray),
         )
 
