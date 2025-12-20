@@ -9,9 +9,11 @@ import kotlinx.coroutines.launch
 import org.ttm.libraryapp.feature.home.data.repository.HomeRepository
 import org.ttm.libraryapp.feature.home.state.CategoryDetailState
 
-class CategoryDetailViewModel(categoryName: String): ViewModel() {
+class CategoryDetailViewModel(
+    categoryName: String,
+    private val homeRepository: HomeRepository,
+) : ViewModel() {
 
-    val homeRepository = HomeRepository
 
     private val _state = MutableStateFlow(CategoryDetailState())
 
@@ -22,25 +24,30 @@ class CategoryDetailViewModel(categoryName: String): ViewModel() {
         getBooksByCategory(categoryName)
     }
 
-    fun getBooksByCategory(categoryName: String){
+    fun getBooksByCategory(categoryName: String) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, errorDialogShowStatus = false, message = "") }
 
-            homeRepository.getBooksByCategory(categoryName,
-                onSuccess = {bookListVOList ->
-                    _state.update { it.copy(
-                        bookListVO = bookListVOList,
-                        loading = false,
-                        message = ""
-                    ) }
+            homeRepository.getBooksByCategory(
+                categoryName,
+                onSuccess = { bookListVOList ->
+                    _state.update {
+                        it.copy(
+                            bookListVO = bookListVOList,
+                            loading = false,
+                            message = ""
+                        )
+                    }
 
                 },
                 onFailure = { message, type ->
-                    _state.update { it.copy(
-                        loading = false,
-                        message = message,
-                        errorDialogShowStatus = true
-                    ) }
+                    _state.update {
+                        it.copy(
+                            loading = false,
+                            message = message,
+                            errorDialogShowStatus = true
+                        )
+                    }
 
                 }
             )

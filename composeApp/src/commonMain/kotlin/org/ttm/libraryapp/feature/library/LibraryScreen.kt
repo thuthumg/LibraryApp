@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 import org.ttm.libraryapp.common.ui.SearchRowSection
 import org.ttm.libraryapp.core.BACKGROUND_DARK
 import org.ttm.libraryapp.core.MARGIN_MEDIUM_2
@@ -70,7 +71,7 @@ fun LibraryScreen(
             when (selectedTabIndex) {
                 0 -> {
 
-                    val viewModel = viewModel { BooksViewModel() }
+                    val viewModel = koinViewModel<BooksViewModel>()
 
                     BooksRoute(
                         viewModel = viewModel,
@@ -81,7 +82,7 @@ fun LibraryScreen(
                 }
                 1 -> {
 
-                    val viewModel = viewModel { ShelvesViewModel() }
+                    val viewModel = koinViewModel<ShelvesViewModel>()
 
                     ShelvesRoute(
                         shelvesViewModel = viewModel,

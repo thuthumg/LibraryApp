@@ -11,7 +11,7 @@ import org.ttm.libraryapp.feature.home.data.vos.NyTimesListVO
 import org.ttm.libraryapp.feature.home.data.vos.NyTimesOverviewVO
 import org.ttm.libraryapp.feature.home.network.api_service.HomeApiService
 
-object HomeApiServiceImpl : HomeApiService {
+class HomeApiServiceImpl : HomeApiService {
     override suspend fun getBookList(): LibraryAppResult<NyTimesOverviewVO? , LibraryAppError>{
         return safeApiCall {
             HttpClientProvider.httpClient.get("${OVERVIEW}api-key=${APIKEY}&published_date=2025-12-14")

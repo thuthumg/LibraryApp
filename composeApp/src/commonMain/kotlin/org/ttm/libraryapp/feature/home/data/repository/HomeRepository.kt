@@ -7,16 +7,20 @@ import kotlinx.coroutines.withContext
 import org.ttm.libraryapp.core.network.LibraryAppErrorEnums
 import org.ttm.libraryapp.core.network.onError
 import org.ttm.libraryapp.core.network.onSuccess
+import org.ttm.libraryapp.core.persistence.AppDatabase
 import org.ttm.libraryapp.core.persistence.AppDatabaseProvider
 import org.ttm.libraryapp.feature.home.data.vos.BookListVO
 import org.ttm.libraryapp.feature.home.data.vos.BookVO
 import org.ttm.libraryapp.feature.home.network.api_service.HomeApiService
 import org.ttm.libraryapp.feature.home.network.impls.HomeApiServiceImpl
 
-object HomeRepository {
+class HomeRepository(
+    private val homeApiService: HomeApiService,
+    private val appDatabase: AppDatabase
+) {
 
-    val appDatabase = AppDatabaseProvider.appDatabase
-    val homeApiService: HomeApiService = HomeApiServiceImpl
+//    val appDatabase = AppDatabaseProvider.appDatabase
+//    val homeApiService: HomeApiService = HomeApiServiceImpl
 
     suspend fun getBookList(
         onSuccess: (List<BookListVO>, String) -> Unit,

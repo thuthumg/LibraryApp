@@ -1,12 +1,14 @@
 package org.ttm.libraryapp.feature.library.books.data
 
 import kotlinx.coroutines.flow.Flow
-import org.ttm.libraryapp.core.persistence.AppDatabaseProvider
+import org.ttm.libraryapp.core.persistence.AppDatabase
 import org.ttm.libraryapp.feature.home.data.vos.BookVO
 
-object BooksRepository {
+class BooksRepository(
+  private  val appDatabase : AppDatabase
+) {
 
-    val appDatabase = AppDatabaseProvider.appDatabase
+
 
     fun getAllBooksFromDb(): Flow<List<BookVO>> {
         return appDatabase.bookDao().getAllBooksFromDb()

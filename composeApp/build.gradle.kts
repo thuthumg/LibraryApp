@@ -34,7 +34,9 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.ktor.client.okhttp)
 
-           // implementation(libs.androidx.foundation)
+            //di
+            implementation(libs.koin.android)
+            implementation(libs.koin.androidx.compose)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -57,6 +59,10 @@ kotlin {
             implementation(libs.kotlinx.datetime)
             implementation(libs.ui.backhandler)
 
+            //di
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
+            api(libs.koin.core)
 
         }
         iosMain.dependencies{

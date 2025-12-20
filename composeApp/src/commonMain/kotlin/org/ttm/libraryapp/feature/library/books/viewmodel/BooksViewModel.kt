@@ -9,9 +9,11 @@ import kotlinx.coroutines.launch
 import org.ttm.libraryapp.feature.library.books.data.BooksRepository
 import org.ttm.libraryapp.feature.library.books.state.BooksState
 
-class BooksViewModel : ViewModel() {
+class BooksViewModel(
+    private  val booksRepository: BooksRepository
+) : ViewModel() {
 
-    val booksRepository = BooksRepository
+
 
     private val _state = MutableStateFlow(BooksState())
 

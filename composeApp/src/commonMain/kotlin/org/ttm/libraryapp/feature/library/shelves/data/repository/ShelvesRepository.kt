@@ -1,12 +1,12 @@
 package org.ttm.libraryapp.feature.library.shelves.data.repository
 
 import kotlinx.coroutines.flow.Flow
-import org.ttm.libraryapp.core.persistence.AppDatabaseProvider
+import org.ttm.libraryapp.core.persistence.AppDatabase
 import org.ttm.libraryapp.feature.library.shelves.data.vos.ShelfVO
 
-object ShelvesRepository {
-
-    val appDatabase = AppDatabaseProvider.appDatabase
+class ShelvesRepository(
+    private val appDatabase: AppDatabase
+) {
 
         fun getAllShelvesFromDb():  Flow<List<ShelfVO>>{
           return  appDatabase.shelfDao().getAllShelvesFromDb()

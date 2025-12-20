@@ -9,9 +9,11 @@ import kotlinx.coroutines.launch
 import org.ttm.libraryapp.feature.library.shelves.data.repository.ShelvesRepository
 import org.ttm.libraryapp.feature.library.shelves.state.ShelvesState
 
-class ShelvesViewModel: ViewModel(){
+class ShelvesViewModel(
+   private val shelvesRepository: ShelvesRepository
+): ViewModel(){
 
-    val shelvesRepository = ShelvesRepository
+
 
     private val _state = MutableStateFlow(ShelvesState())
 

@@ -14,6 +14,7 @@ import androidx.navigation.toRoute
 import androidx.room.RoomDatabase
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 import org.ttm.libraryapp.core.LibraryAppTypography
 import org.ttm.libraryapp.core.persistence.AppDatabase
 import org.ttm.libraryapp.core.persistence.AppDatabaseProvider
@@ -27,12 +28,12 @@ import org.ttm.libraryapp.feature.library.shelves.ui.create.CreateShelfScreen
 import org.ttm.libraryapp.feature.library.shelves.ui.detail.ShelfDetailScreen
 import org.ttm.libraryapp.feature.library.shelves.viewmodel.CreateShelfViewModel
 import org.ttm.libraryapp.feature.main.LibraryAppBottomNavScreen
-
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
+//App(databaseBuilder: RoomDatabase.Builder<AppDatabase>)
 @Composable
 @Preview
-fun App(databaseBuilder: RoomDatabase.Builder<AppDatabase>) {
-
-    AppDatabaseProvider.initializeDatabase(databaseBuilder)
+fun App() {
 
     val navController = rememberNavController()
 
@@ -84,7 +85,11 @@ fun App(databaseBuilder: RoomDatabase.Builder<AppDatabase>) {
 
                 val args = backStackEntry.toRoute<NavRoutes.CategoryDetail>()
 
-                val categoryDetailViewModel  = viewModel { CategoryDetailViewModel(args.categoryName) }
+                val categoryDetailViewModel  = koinViewModel<CategoryDetailViewModel>(
+                    parameters = {
+                        parametersOf(args.categoryName)
+                    }
+                )
 
                 CategoryDetailRoute(
                     categoryDetailViewModel = categoryDetailViewModel,
@@ -97,10 +102,16 @@ fun App(databaseBuilder: RoomDatabase.Builder<AppDatabase>) {
             composable<NavRoutes.BookDetail> { backStackEntry ->
                 val args = backStackEntry.toRoute<NavRoutes.BookDetail>()
 
-                val bookDetailViewModel  = viewModel { BookDetailViewModel(bookTitle = args.bookTitle,
-                    authorName = args.authorName,
-                    bookImage = args.bookImage,
-                    desc = args.desc) }
+                val bookDetailViewModel  = koinViewModel<BookDetailViewModel>(
+                    parameters = {
+                        parametersOf(
+                            args.bookTitle,
+                            args.authorName,
+                            args.bookImage,
+                            args.desc
+                        )
+                    }
+                )
                 BookDetailRoute(
                     viewModel = bookDetailViewModel,
                     onTapBack = {
@@ -111,7 +122,7 @@ fun App(databaseBuilder: RoomDatabase.Builder<AppDatabase>) {
 
             composable<NavRoutes.CreateShelf> {
 
-                val viewModel = viewModel { CreateShelfViewModel() }
+                val viewModel = koinViewModel<CreateShelfViewModel>()
 
 
                 CreateShelfRoute(

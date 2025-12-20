@@ -22,6 +22,7 @@ import libraryapp.composeapp.generated.resources.ic_home
 import libraryapp.composeapp.generated.resources.ic_library
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 import org.ttm.libraryapp.core.BACKGROUND_DARK
 import org.ttm.libraryapp.core.BOTTOM_NAVIGATION_ICON_SIZE
 import org.ttm.libraryapp.core.PRIMARY
@@ -90,7 +91,7 @@ fun LibraryAppBottomNavScreen(
             when(selectedNavItem){
                 "Home" -> {
 
-                    val homeViewModel = viewModel { HomeViewModel() }
+                    val homeViewModel = koinViewModel<HomeViewModel>()
                     HomeRoute(
                         homeViewModel = homeViewModel,
                         onTapCategory = {

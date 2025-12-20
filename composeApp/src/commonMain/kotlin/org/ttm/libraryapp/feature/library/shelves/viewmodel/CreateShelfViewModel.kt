@@ -11,9 +11,11 @@ import org.ttm.libraryapp.feature.library.shelves.data.vos.ShelfVO
 import org.ttm.libraryapp.feature.library.shelves.state.CreateShelfState
 import org.ttm.libraryapp.feature.library.shelves.state.ShelvesState
 
-class CreateShelfViewModel: ViewModel(){
+class CreateShelfViewModel(
+   private val shelvesRepository: ShelvesRepository
+): ViewModel(){
 
-    val shelvesRepository = ShelvesRepository
+
 
     private val _state = MutableStateFlow(CreateShelfState())
 

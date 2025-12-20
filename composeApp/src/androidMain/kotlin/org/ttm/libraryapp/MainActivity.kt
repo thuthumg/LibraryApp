@@ -23,10 +23,11 @@ class MainActivity : ComponentActivity() {
 //        )
         super.onCreate(savedInstanceState)
 
-        val databaseBuilder = getDatabaseBuilderAndroid(this)
+      //  val databaseBuilder = getDatabaseBuilderAndroid(this)
 
         setContent {
-            App(databaseBuilder)
+           // App(databaseBuilder)
+            App()
         }
     }
 }

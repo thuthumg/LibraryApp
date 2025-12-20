@@ -12,9 +12,11 @@ import org.ttm.libraryapp.feature.home.data.repository.HomeRepository
 import org.ttm.libraryapp.feature.home.data.vos.BookVO
 import org.ttm.libraryapp.feature.home.state.HomeState
 
-class HomeViewModel: ViewModel() {
+class HomeViewModel(
+    private val homeRepository : HomeRepository
+): ViewModel() {
 
-    val homeRepository = HomeRepository
+//    val homeRepository = HomeRepository
 
     private val _state = MutableStateFlow(HomeState())
 
