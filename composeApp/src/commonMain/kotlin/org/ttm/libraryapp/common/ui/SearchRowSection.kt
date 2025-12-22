@@ -2,6 +2,7 @@ package org.ttm.libraryapp.common.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -30,13 +31,17 @@ import org.ttm.libraryapp.core.TEXT_TERTIARY
 
 
 @Composable
-fun SearchRowSection() {
+fun SearchRowSection(
+    onTapSearch: () -> Unit
+) {
     Row(
         modifier = Modifier.fillMaxWidth()
             .padding(MARGIN_MEDIUM_2)
             .clip(RoundedCornerShape(MARGIN_MEDIUM_3))
             .background(SURFACE_DARK)
-            .padding(MARGIN_MEDIUM),
+            .padding(MARGIN_MEDIUM).clickable{
+                onTapSearch()
+            },
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(

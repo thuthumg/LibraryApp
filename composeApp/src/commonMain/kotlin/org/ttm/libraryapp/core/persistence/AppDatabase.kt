@@ -7,9 +7,9 @@ import androidx.room.RoomDatabaseConstructor
 import androidx.room.TypeConverters
 import org.ttm.libraryapp.feature.home.data.vos.BookVO
 import org.ttm.libraryapp.feature.home.persistence.daos.BookDao
-import org.ttm.libraryapp.feature.library.shelves.data.vos.ShelfVO
-import org.ttm.libraryapp.feature.library.shelves.persistence.daos.ShelfDao
-import org.ttm.libraryapp.feature.library.shelves.persistence.type_converter.BookListTypeConverter
+import org.ttm.libraryapp.feature.library.data.vos.ShelfVO
+import org.ttm.libraryapp.feature.library.persistence.daos.ShelfDao
+import org.ttm.libraryapp.feature.library.persistence.type_converter.BookListTypeConverter
 
 @Database(
     entities = [

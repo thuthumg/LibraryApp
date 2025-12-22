@@ -15,18 +15,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import org.ttm.libraryapp.core.MARGIN_LARGE
 import org.ttm.libraryapp.core.MARGIN_XLARGE
+import org.ttm.libraryapp.core.PRIMARY
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoadingDialog(
     onDismissRequest : () -> Unit,
 ){
-//    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.yoma_loading))
-//    val progress by animateLottieCompositionAsState(
-//        composition = composition,
-//        iterations = LottieConstants.IterateForever // loop forever
-//    )
-
     BasicAlertDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(
@@ -35,20 +30,18 @@ fun LoadingDialog(
         ),
         modifier = Modifier.background(
             color = Color.Transparent,
-            // shape = RoundedCornerShape(MARGIN_MEDIUM)
         )
             .padding(horizontal = MARGIN_LARGE, vertical = MARGIN_XLARGE)
     ) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(65.dp).background(color = Color.Transparent)){
-//            LottieAnimation(
-//                composition = composition,
-//                progress = { progress },
-//                modifier = Modifier
-//                    .align(Alignment.Center)
-//            )
-            CircularProgressIndicator()
+
+            CircularProgressIndicator(
+                color = PRIMARY,
+                trackColor = Color.LightGray,
+                strokeWidth = 4.dp
+            )
         }
 
     }

@@ -1,6 +1,7 @@
 package org.ttm.libraryapp.common.ui.carousel_screen
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -27,13 +28,17 @@ import org.ttm.libraryapp.feature.home.data.vos.BookVO
 
 
 @Composable
-fun CarouselCard(vO: BookVO) {
+fun CarouselCard(vO: BookVO,
+                 onTapCarouselItem:(BookVO) -> Unit) {
 
     Box(modifier = Modifier
         .width(170.dp)
         .height(250.dp)
         .shadow(12.dp, RoundedCornerShape(MARGIN_MEDIUM))
-        .clip(RoundedCornerShape(MARGIN_MEDIUM))) {
+        .clip(RoundedCornerShape(MARGIN_MEDIUM))
+        .clickable{
+            onTapCarouselItem(vO)
+        }) {
         AsyncImage(
             model = vO.bookImage,
             contentDescription = null,

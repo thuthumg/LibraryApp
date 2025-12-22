@@ -10,20 +10,30 @@ import org.koin.dsl.module
 import org.ttm.libraryapp.core.persistence.AppDatabase
 import org.ttm.libraryapp.core.persistence.DatabaseFactory
 import org.ttm.libraryapp.feature.home.data.repository.HomeRepository
+import org.ttm.libraryapp.feature.home.mvi.viewmodel.BookDetailViewModel
+import org.ttm.libraryapp.feature.home.mvi.viewmodel.CategoryDetailViewModel
+import org.ttm.libraryapp.feature.home.mvi.viewmodel.HomeViewModel
 import org.ttm.libraryapp.feature.home.network.api_service.HomeApiService
 import org.ttm.libraryapp.feature.home.network.impls.HomeApiServiceImpl
-import org.ttm.libraryapp.feature.home.viewmodel.BookDetailViewModel
-import org.ttm.libraryapp.feature.home.viewmodel.CategoryDetailViewModel
-import org.ttm.libraryapp.feature.home.viewmodel.HomeViewModel
-import org.ttm.libraryapp.feature.library.books.data.BooksRepository
-import org.ttm.libraryapp.feature.library.books.viewmodel.BooksViewModel
-import org.ttm.libraryapp.feature.library.shelves.data.repository.ShelvesRepository
-import org.ttm.libraryapp.feature.library.shelves.viewmodel.CreateShelfViewModel
-import org.ttm.libraryapp.feature.library.shelves.viewmodel.ShelvesViewModel
+import org.ttm.libraryapp.feature.library.data.repository.BooksRepository
+import org.ttm.libraryapp.feature.library.data.repository.ShelvesRepository
+import org.ttm.libraryapp.feature.library.mvi.viewmodel.AddToShelvesViewModel
+import org.ttm.libraryapp.feature.library.mvi.viewmodel.BooksViewModel
+import org.ttm.libraryapp.feature.library.mvi.viewmodel.CreateShelfViewModel
+import org.ttm.libraryapp.feature.library.mvi.viewmodel.LibraryViewModel
+import org.ttm.libraryapp.feature.library.mvi.viewmodel.ShelfDetailViewModel
+import org.ttm.libraryapp.feature.library.mvi.viewmodel.ShelvesViewModel
+import org.ttm.libraryapp.feature.main.mvi.viewmodel.MainViewModel
+import org.ttm.libraryapp.feature.search.data.repository.SearchRepository
+import org.ttm.libraryapp.feature.search.mvi.viewmodel.SearchViewModel
+import org.ttm.libraryapp.feature.search.network.api_service.SearchApiService
+import org.ttm.libraryapp.feature.search.network.impls.SearchApiServiceImpl
 
 expect val platformModule: Module
 
 val sharedModule: Module = module {
+
+    //DB
     single<AppDatabase> {
         get<DatabaseFactory>()
             .create()
@@ -32,9 +42,18 @@ val sharedModule: Module = module {
             .build()
     }
 
+
+    //API
     single<HomeApiService> {
         HomeApiServiceImpl()
     }
+
+    single<SearchApiService> {
+        SearchApiServiceImpl()
+    }
+
+
+    //Repository
     single<HomeRepository> {
         HomeRepository(
             homeApiService = get(),
@@ -54,6 +73,15 @@ val sharedModule: Module = module {
         )
     }
 
+    single<SearchRepository> {
+        SearchRepository(
+            searchApiService = get(),
+            appDatabase = get()
+        )
+    }
+
+
+    //ViewModel
     //viewModelOf(::HomeViewModel)
     viewModel {
         HomeViewModel(homeRepository = get())
@@ -78,4 +106,24 @@ val sharedModule: Module = module {
     viewModelOf(::BooksViewModel)
     viewModelOf(::CreateShelfViewModel)
     viewModelOf(::ShelvesViewModel)
+    viewModelOf(::MainViewModel)
+    viewModelOf(::LibraryViewModel)
+    viewModelOf(::ShelvesViewModel)
+    viewModel { params ->
+        AddToShelvesViewModel(
+            bookVOId = params.get(),
+            booksRepository = get()
+        )
+    }
+
+    viewModel { params ->
+        ShelfDetailViewModel(
+            shelfId = params.get(),
+            shelvesRepository = get()
+        )
+    }
+
+    viewModelOf(::SearchViewModel)
+
+    //viewModelOf(::AddToShelvesViewModel)
 }

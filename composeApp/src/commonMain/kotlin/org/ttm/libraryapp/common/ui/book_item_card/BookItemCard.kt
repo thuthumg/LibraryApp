@@ -71,14 +71,14 @@ fun BookItemCard(
 
         //Book Title + Author
         Text(
-            bookVOItem.title,
+            bookVOItem.title ?: "",
             color = TEXT_ON_PRIMARY,
             fontSize = TEXT_REGULAR,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
         Text(
-            bookVOItem.author,
+            bookVOItem.author ?: "",
             color = TEXT_TERTIARY,
             fontSize = TEXT_SMALL,
             maxLines = 1,

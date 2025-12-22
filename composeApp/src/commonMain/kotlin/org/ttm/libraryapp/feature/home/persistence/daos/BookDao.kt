@@ -16,6 +16,8 @@ interface BookDao {
     @Query("SELECT * FROM books ")
     fun getAllBooksFromDb(): Flow<List<BookVO>>
 
+    @Query("SELECT * FROM books where id == :bookId")
+    fun getBookById(bookId: Int): Flow<List<BookVO>>
     @Query("DELETE FROM books")
     suspend fun deleteAllBook()
 

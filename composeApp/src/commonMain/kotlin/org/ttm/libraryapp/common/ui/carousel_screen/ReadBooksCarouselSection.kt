@@ -24,7 +24,8 @@ import kotlin.math.absoluteValue
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun ReadBooksCarouselSection(readBookList: List<BookVO>) {
+fun ReadBooksCarouselSection(readBookList: List<BookVO>,
+                             onTapCarouselItem: (BookVO) -> Unit) {
     val pageCount = readBookList.size
     val pagerState = rememberPagerState(pageCount = { pageCount })
     val pageWidth = 200.dp
@@ -77,7 +78,10 @@ fun ReadBooksCarouselSection(readBookList: List<BookVO>) {
                         }
                         .zIndex(zIndexValue)
                 ) {
-                    CarouselCard(readBookList[page])
+                    CarouselCard(readBookList[page],
+                        onTapCarouselItem = {
+                            onTapCarouselItem(it)
+                        })
                 }
             }
 
