@@ -19,7 +19,7 @@ data class GoogleBookVO(
             categoryId = position,
             categoryName = volumeInfo?.categories?.joinToString(","),
             author = volumeInfo?.authors?.joinToString(","),
-            bookImage = "${volumeInfo?.imageLinks?.thumbnail}",
+            bookImage = "${volumeInfo?.imageLinks?.thumbnail}".replace("http://","https://"),
             // bookImageWidth = 60,
             // bookImageHeight = 80,
             // boookReviewLink = "",
